@@ -1,0 +1,23 @@
+{
+  "skill_name": "html-publish",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "我刚跑完数据分析脚本，在 /tmp/test-reports/dashboard 目录生成了一堆html文件（index.html, charts.html还有几个css），现在想发布到nginx上，域名是 test.mycompany.com，nginx root在 /var/www/test-html。帮我发布一下，用默认的时间戳命名就行",
+      "expected_output": "Creates .html-publish.json config, creates symlink with timestamp format, sets 755 permissions, verifies URL accessibility, returns working URL like http://test.mycompany.com/20260529_143022/",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "publish the HTML report in ./output/q4-analysis/ to my nginx server. I want to call it 'q4-sales-final' so the URL is easier to remember. My setup: domain is reports.internal.company.net, nginx serves from /opt/nginx/html-reports, and nginx runs as user 'nginx'",
+      "expected_output": "Creates/updates config with provided values, creates symlink named 'q4-sales-final', sets permissions with nginx:nginx ownership, verifies HTTP 200, returns URL http://reports.internal.company.net/q4-sales-final/",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "帮我把 ~/workspace/web-app/dist 发布出去，之前已经配置过了，配置文件应该在项目根目录。另外顺便告诉我怎么清理超过7天的旧链接",
+      "expected_output": "Reads existing .html-publish.json, creates symlink with timestamp, sets permissions, verifies URL, returns the URL, and provides the cleanup command: find /nginx_root -type l -mtime +7 -delete with explanation",
+      "files": []
+    }
+  ]
+}

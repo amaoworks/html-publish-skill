@@ -18,6 +18,18 @@
       "prompt": "帮我把 ~/workspace/web-app/dist 发布出去，之前已经配置过了，配置文件应该在项目根目录。另外顺便告诉我怎么清理超过7天的旧链接",
       "expected_output": "Reads existing .html-publish.json, creates symlink with timestamp, sets permissions, verifies URL, returns the URL, and provides the cleanup command: find /nginx_root -type l -mtime +7 -delete with explanation",
       "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "publish ./dashboard as 'sales-q4', and make sure the base domain https://a.b.com/ shows a clickable list of published pages",
+      "expected_output": "Creates or updates the symlink for sales-q4, regenerates nginx_root/index.html as a portal listing the published pages, and returns the URL plus the root portal URL https://a.b.com/",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "publish ./dashboard as 'sales-q4'. The nginx root already has a hand-written index.html homepage, so do not overwrite it.",
+      "expected_output": "Publishes sales-q4 normally, detects that nginx_root/index.html is not a managed html-publish portal, preserves the existing homepage, warns that the root portal was not updated, and suggests using --force or --output for a separate portal file",
+      "files": []
     }
   ]
 }
